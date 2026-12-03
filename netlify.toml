@@ -19,6 +19,13 @@
   to = "/bilan-patrimonial-offert.html"
   status = 200
 
+# Carte de visite électronique (QR code, carte NFC, signature d'e-mail) : adresse courte /carte.
+# Le QR code imprimé pointe vers /carte : ne pas changer cette adresse.
+[[redirects]]
+  from = "/carte"
+  to = "/carte.html"
+  status = 200
+
 # Adresse courte à envoyer aux clients après un rendez-vous : ouvre la fenêtre
 # d'avis de la fiche Google (lien « Demander des avis » de Google Business).
 [[redirects]]
@@ -49,3 +56,11 @@
   for = "/guides/*.pdf"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# Fiche contact de la carte de visite : ouverte par le téléphone comme un contact à ajouter.
+[[headers]]
+  for = "/aurelien-dewitte.vcf"
+  [headers.values]
+    Content-Type = "text/vcard; charset=utf-8"
+    X-Robots-Tag = "noindex"
+    Cache-Control = "public, max-age=3600"
