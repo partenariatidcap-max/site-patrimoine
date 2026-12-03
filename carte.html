@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Aurélien Dewitte | Carte de visite</title>
+<meta name="description" content="Carte de visite d'Aurélien Dewitte, conseiller en gestion de patrimoine à Bordeaux et en Gironde : téléphone, e-mail, prise de rendez-vous et enregistrement du contact.">
+<meta name="author" content="Aurélien Dewitte">
+<!-- Carte de visite électronique (QR code, carte NFC, signature) : hors menu, hors sitemap, à ne pas référencer.
+     Pas de Google Analytics ici (pas de bandeau cookies sur une carte de visite) :
+     les rendez-vous pris depuis la carte sont reconnaissables dans Calendly (utm_source=carte). -->
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#1F3A5F">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Aurélien Dewitte, conseiller en gestion de patrimoine">
+<meta property="og:description" content="Bordeaux et Gironde · Membre CNCGP · Premier échange gratuit et sans engagement.">
+<meta property="og:url" content="https://aurelien-dewitte-patrimoine.fr/carte">
+<meta property="og:image" content="https://aurelien-dewitte-patrimoine.fr/og-image.png">
+<meta property="og:locale" content="fr_FR">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{--navy:#1F3A5F;--navy-dark:#142540;--navy-light:#2E5A89;--gold:#C8A35C;--gold-light:#D4B97D;--gold-dark:#866A33;--cream:#FAF7F1;--ink:#1A2238;--ink-soft:#4A5468;--line:#E5E0D5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--cream);line-height:1.5;font-size:16px;-webkit-font-smoothing:antialiased;min-height:100vh;padding:0 0 env(safe-area-inset-bottom)}
+a{color:inherit}
+img{display:block;max-width:100%}
+
+.card{max-width:440px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 40px rgba(20,37,64,.08)}
+@media (min-width:480px){body{padding:2rem 1rem}.card{min-height:0;border-radius:18px;overflow:hidden}}
+
+/* En-tête marine */
+.top{background:linear-gradient(150deg,var(--navy-dark),var(--navy) 55%,var(--navy-light));color:#fff;text-align:center;padding:2.2rem 1.5rem 1.6rem;position:relative}
+.top::after{content:"";position:absolute;left:50%;bottom:0;width:56px;height:3px;margin-left:-28px;background:var(--gold)}
+.photo{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:center 18%;border:3px solid var(--gold);margin:0 auto 1rem;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.75rem;letter-spacing:-.01em;line-height:1.2}
+.role{color:var(--gold-light);font-weight:500;font-size:1rem;margin-top:.3rem}
+.where{color:rgba(255,255,255,.75);font-size:.88rem;margin-top:.5rem}
+.rating{display:inline-flex;align-items:center;gap:.35rem;margin-top:.9rem;font-size:.85rem;color:#fff;text-decoration:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:.3rem .75rem;border-radius:20px}
+.rating .stars{color:var(--gold-light);letter-spacing:1px}
+
+/* Actions */
+.body{padding:1.5rem 1.25rem 1.25rem}
+.save{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;padding:1rem;border-radius:12px;background:var(--gold);color:var(--navy-dark);font-weight:600;font-size:1.05rem;text-decoration:none;border:0;box-shadow:0 6px 18px rgba(200,163,92,.35)}
+.save:hover,.save:focus-visible{background:var(--gold-light)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-top:.9rem}
+.act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;min-height:84px;padding:.75rem .5rem;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--navy);text-decoration:none;font-weight:600;font-size:.92rem;text-align:center;font-family:inherit;cursor:pointer}
+.act small{display:block;font-weight:400;font-size:.76rem;color:var(--ink-soft);overflow-wrap:normal}
+.act svg{width:24px;height:24px;color:var(--gold-dark)}
+.act:hover,.act:focus-visible{border-color:var(--gold);background:var(--cream)}
+.act.wide{grid-column:1/-1;flex-direction:row;min-height:0;padding:.95rem}
+.act.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.act.primary svg{color:var(--gold-light)}
+.act.primary small{color:rgba(255,255,255,.75)}
+.act.primary:hover,.act.primary:focus-visible{background:var(--navy-dark)}
+
+/* Présentation */
+.about{margin-top:1.5rem;padding:1.1rem 1.2rem;background:var(--cream);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;font-size:.93rem;color:var(--ink-soft)}
+.about strong{color:var(--navy)}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
+.tags span{font-size:.78rem;font-weight:500;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:20px;padding:.2rem .65rem}
+
+/* QR code à montrer à l'écran */
+.share-row{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-top:1.2rem}
+.ghost{display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.75rem .5rem;border:1px dashed var(--gold);border-radius:10px;background:none;color:var(--navy);font:600 .88rem 'Inter',sans-serif;cursor:pointer;text-decoration:none}
+.ghost svg{width:18px;height:18px;color:var(--gold-dark)}
+.ghost:hover,.ghost:focus-visible{background:var(--cream)}
+.qr{margin-top:1rem;text-align:center;padding:1.2rem;border:1px solid var(--line);border-radius:14px}
+.qr img{width:min(240px,70vw);height:auto;margin:0 auto;image-rendering:pixelated}
+.qr p{font-size:.85rem;color:var(--ink-soft);margin-top:.6rem}
+.toast{font-size:.85rem;color:var(--gold-dark);text-align:center;margin-top:.5rem;min-height:1.2em}
+
+/* Réseaux */
+.social{margin-top:1.5rem;text-align:center}
+.social p{font-size:.8rem;color:var(--ink-soft);margin-bottom:.5rem}
+.social ul{list-style:none;display:flex;justify-content:center;gap:.6rem}
+.social a{display:flex;width:40px;height:40px;border-radius:50%;align-items:center;justify-content:center;background:var(--cream);color:var(--navy);border:1px solid var(--line)}
+.social a:hover,.social a:focus-visible{border-color:var(--gold);color:var(--gold-dark)}
+.social svg{width:18px;height:18px}
+
+/* Mentions réglementaires */
+.legal{margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.74rem;line-height:1.55;color:var(--ink-soft);text-align:center}
+.legal a{color:var(--navy)}
+.review{display:block;text-align:center;margin-top:1.2rem;font-size:.88rem;color:var(--navy);font-weight:500}
+</style>
+</head>
+<body>
+<main class="card">
+
+  <header class="top">
+    <img class="photo" src="/assets/photo-pro-240.jpg" width="112" height="112" alt="Aurélien Dewitte">
+    <h1>Aurélien Dewitte</h1>
+    <p class="role">Conseiller en gestion de patrimoine</p>
+    <p class="where">Bordeaux · Gironde · Membre CNCGP</p>
+    <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> 5,0 · 50 avis Google</p>
+  </header>
+
+  <div class="body">
+    <a class="save" href="/aurelien-dewitte.vcf">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+      Enregistrer le contact
+    </a>
+
+    <div class="actions">
+      <a class="act" href="tel:+33620880909">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Appeler<small>06 20 88 09 09</small>
+      </a>
+      <a class="act" href="mailto:aurelien.dewitte@id-cap-mia.fr">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        E-mail<small>aurelien.dewitte@<wbr>id‑cap‑mia.fr</small>
+      </a>
+      <a class="act wide primary" href="https://calendly.com/partenariat-idcap/30min?utm_source=carte&amp;utm_medium=carte_visite" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Prendre rendez-vous<small>Premier échange de 30 min, gratuit et sans engagement</small></span>
+      </a>
+      <a class="act" href="https://www.linkedin.com/in/aur%C3%A9lien-dewitte-gestiondepatrimoine/" target="_blank" rel="noopener me">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        LinkedIn<small>Mon parcours</small>
+      </a>
+      <a class="act" href="/?utm_source=carte&amp;utm_medium=carte_visite">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Site web<small>Articles et simulateurs</small>
+      </a>
+    </div>
+
+    <div class="about">
+      <p>Depuis 2019, j'accompagne particuliers, dirigeants et professions libérales à <strong>Bordeaux et en Gironde</strong>, à domicile, en entreprise, à mon bureau ou en visio.</p>
+      <div class="tags" aria-label="Domaines d'intervention">
+        <span>Bilan patrimonial</span><span>Retraite</span><span>Fiscalité</span><span>Placements</span><span>Transmission</span><span>Prévoyance</span>
+      </div>
+    </div>
+
+    <div class="share-row">
+      <button class="ghost" type="button" id="btn-qr" aria-expanded="false" aria-controls="qr">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h4v4h-4"/></svg>
+        QR code
+      </button>
+      <button class="ghost" type="button" id="btn-share">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+        Partager
+      </button>
+    </div>
+    <div class="qr" id="qr" hidden>
+      <img src="/assets/carte-qr.svg" width="240" height="240" alt="QR code qui ouvre cette carte de visite">
+      <p>À scanner avec l'appareil photo du téléphone.</p>
+    </div>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+    <div class="social">
+      <p>Ma chaîne « Décode ton Patrimoine »</p>
+      <ul>
+        <li><a href="https://www.youtube.com/@Decodetonpatrimoine" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.87.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a></li>
+        <li><a href="https://www.instagram.com/decode_ton_patrimoine" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+        <li><a href="https://www.tiktok.com/@decode_ton_patrimoine" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li>
+        <li><a href="https://www.facebook.com/decodetonpatrimoine" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg></a></li>
+      </ul>
+    </div>
+
+    <a class="review" href="/avis" target="_blank" rel="noopener">Déjà accompagné ? Laisser un avis Google →</a>
+
+    <p class="legal">
+      Mandataire d'intermédiaire en assurance (MIA) pour le compte d'ID CAP · ORIAS n° 19 002 406 (<a href="https://www.orias.fr" target="_blank" rel="noopener">orias.fr</a>) · Membre de la CNCGP · Sous le contrôle de l'ACPR · Bureau : 20 rue Surson, 33300 Bordeaux<br>
+      <a href="/mentions-legales.html">Mentions légales</a> · <a href="/confidentialite.html">Confidentialité</a>
+    </p>
+  </div>
+</main>
+
+<script>
+(function () {
+  var url = 'https://aurelien-dewitte-patrimoine.fr/carte';
+  var toast = document.getElementById('toast');
+  function say(t) { toast.textContent = t; setTimeout(function () { toast.textContent = ''; }, 3500); }
+
+  var btnQr = document.getElementById('btn-qr'), qr = document.getElementById('qr');
+  btnQr.addEventListener('click', function () {
+    qr.hidden = !qr.hidden;
+    btnQr.setAttribute('aria-expanded', String(!qr.hidden));
+    if (!qr.hidden) qr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  document.getElementById('btn-share').addEventListener('click', function () {
+    var data = { title: 'Aurélien Dewitte, conseiller en gestion de patrimoine', text: 'Les coordonnées d\'Aurélien Dewitte, conseiller en gestion de patrimoine à Bordeaux :', url: url };
+    if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(function () { say('Lien copié : ' + url); }, function () { say(url); });
+    } else say(url);
+  });
+})();
+</script>
+</body>
+</html>
