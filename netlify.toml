@@ -67,7 +67,8 @@
 
 # Logo de la signature e-mail (fichier jamais modifié sous ce nom) : cache d'un an.
 # Si le logo change, l'enregistrer sous un nouveau nom plutôt que de remplacer celui-ci.
+# Limité aux .png : la page /signature/ (index.html) garde le cache normal.
 [[headers]]
-  for = "/signature/*"
+  for = "/signature/*.png"
   [headers.values]
     Cache-Control = "public, max-age=31536000"
