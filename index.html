@@ -806,6 +806,10 @@
     .hero-avis blockquote p{font-family:'Playfair Display',Georgia,serif;font-style:italic;color:var(--ink);font-size:1.05rem;line-height:1.5;margin-bottom:.35rem}
     .hero-avis figcaption{font-size:.85rem;color:var(--ink-soft);font-weight:600}
   }
+  .portrait-info p.portrait-zone{display:flex;gap:.5rem;align-items:flex-start;margin:.9rem 0 0;padding-top:.9rem;border-top:1px dashed var(--line);font-size:.88rem;line-height:1.45;color:var(--ink-soft)}
+  .portrait-zone svg{flex-shrink:0;color:var(--warm);margin-top:.12rem}
+  .portrait-zone strong{color:var(--navy);font-weight:600}
+  @media (max-width:900px){.portrait-info p.portrait-zone{display:none}}
 </style>
 <link rel="stylesheet" href="/assets/guide.css?v=4">
 </head>
@@ -891,9 +895,7 @@
         <h4>Aurélien Dewitte</h4>
         <p>Conseiller en gestion de patrimoine à Bordeaux</p>
         <button type="button" class="video-open video-link-m" aria-label="Regarder ma vidéo de présentation (45 secondes)">▶ Ma vidéo · 45 s</button>
-        <div class="portrait-badges">
-          <span class="badge">Gironde · Dordogne · Landes · Lot-et-Garonne</span>
-        </div>
+        <p class="portrait-zone"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Je me déplace en <strong>Gironde</strong>, <strong>Dordogne</strong>, <strong>Landes</strong> et <strong>Lot‑et‑Garonne</strong></span></p>
       </div>
     </div>
   </div>
