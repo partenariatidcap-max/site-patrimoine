@@ -847,6 +847,13 @@
     html.anim .method-grid.draw.in .step:nth-child(5) .step-num{animation-delay:1.5s}
     @keyframes stepOn{0%{transform:scale(1)}50%{transform:scale(1.18);background:var(--gold);color:#fff}100%{transform:scale(1)}}
   }
+  /* Méthode sur fond bleu nuit : casse la suite de sections claires */
+  .methode-dark{background:radial-gradient(ellipse at top left,rgba(194,103,63,.18),transparent 55%),linear-gradient(160deg,var(--navy-dark),var(--navy));}
+  .methode-dark .section-head h2,.methode-dark .step h4{color:#fff}
+  .methode-dark .section-head p,.methode-dark .step p{color:rgba(255,255,255,.75)}
+  .methode-dark .eyebrow{color:var(--gold-light)}
+  .methode-dark .step-num{box-shadow:0 0 0 6px rgba(255,255,255,.06)}
+  @media (max-width:900px){.methode-dark .method-grid{border-left-color:rgba(212,185,125,.5)}}
 </style>
 <link rel="stylesheet" href="/assets/guide.css?v=4">
 </head>
@@ -1114,7 +1121,7 @@
 </section>
 
 <!-- METHOD -->
-<section class="section" id="methode">
+<section class="section methode-dark" id="methode">
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">Comment on travaille ensemble</span>
@@ -1155,7 +1162,7 @@
 <!-- A PROPOS -->
 <section class="section about" id="a-propos">
   <div class="container about-grid">
-    <img src="assets/photo-pro.jpg" alt="Aurélien Dewitte, conseiller en gestion de patrimoine à Bordeaux" class="about-photo reveal" width="420" height="525" loading="lazy">
+    <img src="assets/aurelien-au-travail.jpg" alt="Aurélien Dewitte au travail, conseiller en gestion de patrimoine à Bordeaux" class="about-photo reveal" width="640" height="800" loading="lazy">
     <div class="about-text">
       <span class="eyebrow">À propos</span>
       <h2>Qui suis-je ? Aurélien Dewitte, votre conseiller à Bordeaux</h2>
