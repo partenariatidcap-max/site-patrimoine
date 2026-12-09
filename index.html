@@ -876,24 +876,30 @@
   .audience-list span a.aud-cta:hover{background:var(--warm);color:#fff}
   .audience-list span a.aud-cta:hover span{transform:translateX(4px)}
 
-  /* Où je me déplace : 4 colonnes par département (ordinateur) */
-  .secteurs-cols{display:grid;grid-template-columns:2.3fr 1fr 1fr 1.1fr;gap:1.1rem;max-width:1180px;margin:0 auto}
-  .sc-card{position:relative;overflow:hidden;background:#fff;border:1px solid #E3D7C1;border-radius:14px;padding:1.3rem 1.4rem 1.1rem;box-shadow:0 10px 24px -16px rgba(31,58,95,.3);transition:transform .3s,box-shadow .3s,border-color .3s}
-  .sc-card::before{content:'';position:absolute;left:0;top:0;height:4px;width:100%;background:linear-gradient(90deg,var(--warm),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
-  .sc-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--gold-light)}
-  .sc-card:hover::before{transform:scaleX(1)}
-  .sc-card h3{white-space:nowrap;display:flex;align-items:center;gap:.45rem;font-size:1.15rem;margin:0 0 .8rem;padding-bottom:.6rem;border-bottom:1px solid var(--line);color:var(--navy)}
-  .sc-card h3 svg{color:var(--warm);flex-shrink:0}
-  .sc-card ul{list-style:none;margin:0;padding:0}
-  .sc-main ul{columns:2;column-gap:1.2rem}
-  .sc-card li{break-inside:avoid}
-  .sc-card a{white-space:nowrap;gap:.4rem;display:flex;justify-content:flex-start;align-items:center;padding:.38rem 0;color:var(--navy);font-weight:500;font-size:.95rem;text-decoration:none;transition:color .2s,padding .2s}
-  .sc-card a::after{content:'→';color:var(--warm);opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s}
-  .sc-card a:hover{color:var(--warm);padding-left:.25rem}
-  .sc-card a:hover::after{opacity:1;transform:none}
-  .secteurs-note{text-align:center;margin:1.4rem auto 0;font-size:.92rem;color:var(--ink-soft)}
-  @media (max-width:1000px){.secteurs-cols{grid-template-columns:1fr 1fr}}
-  @media (max-width:900px){.secteurs-cols,.secteurs-note{display:none}}
+  /* Où je me déplace : texte + modes à gauche, villes par département à droite (ordinateur) */
+  .sec-modes{display:none}
+  @media (min-width:901px){
+    .sec-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:3.5rem;align-items:center;max-width:1150px}
+    #secteurs .section-head{text-align:left;margin:0;max-width:none}
+    #secteurs .section-head h2{font-size:2.2rem}
+    .sec-intro{font-size:1rem;color:var(--ink-soft)}
+    .sec-modes{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1.2rem;list-style:none;margin:1.4rem 0 0;padding:0}
+    .sec-modes li{display:flex;gap:.7rem;align-items:flex-start;font-size:.88rem;color:var(--ink-soft);line-height:1.4}
+    .sec-modes strong{display:block;color:var(--navy);font-size:.95rem}
+    .sm-ico{flex-shrink:0;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--warm-soft);color:var(--warm);transition:transform .3s,background .3s,color .3s}
+    .sec-modes li:hover .sm-ico{background:var(--warm);color:#fff;transform:rotate(-8deg) scale(1.08)}
+    .secteurs-dep{display:block;background:#fff;border:1px solid #E3D7C1;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(31,58,95,.35)}
+    .secteurs-dep>div{position:relative;display:grid;grid-template-columns:150px 1fr;gap:1rem;align-items:baseline;padding:1rem 1.4rem;transition:background .25s}
+    .secteurs-dep>div+div{border-top:1px solid var(--line)}
+    .secteurs-dep>div::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--warm),var(--gold));transform:scaleY(0);transform-origin:top;transition:transform .35s}
+    .secteurs-dep>div:hover{background:#FDFBF7}
+    .secteurs-dep>div:hover::before{transform:scaleY(1)}
+    .secteurs-dep strong{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--navy);white-space:nowrap}
+    .secteurs-dep p{margin:0;font-size:.95rem;line-height:1.9;color:var(--gold-light)}
+    .secteurs-dep a{color:var(--navy);font-weight:500;text-decoration:none;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+    .secteurs-dep a:hover{color:var(--warm);border-bottom-color:var(--warm)}
+    .secteurs-dep .secteurs-plus{margin:0;padding:.85rem 1.4rem;border-top:1px solid var(--line);background:var(--cream);font-size:.86rem;color:var(--ink-soft)}
+  }
 
   /* FAQ animée (ordinateur) */
   @media (min-width:901px){
@@ -1355,27 +1361,26 @@
 
 <!-- SECTEURS -->
 <section class="section-tight secteurs" id="secteurs">
-  <div class="container">
+  <div class="container sec-grid">
     <div class="section-head reveal">
       <span class="eyebrow">Où je me déplace</span>
       <h2>Bordeaux, la Gironde et les départements voisins</h2>
-      <p>Je vous reçois à mon bureau du 20 rue Surson à Bordeaux ou à Pujols-sur-Ciron, dans le Sud-Gironde, je viens chez vous ou sur votre lieu de travail, ou nous échangeons en visio. J'habite le Sud-Gironde : Langon, Bazas, La Réole et jusqu'à Marmande font aussi partie de mes secteurs, comme la Dordogne et les Landes, où je me déplace pour les rendez-vous importants.</p>
+      <p class="sec-intro">J'habite le Sud-Gironde : Langon, Bazas, La Réole et jusqu'à Marmande font partie de mes secteurs, comme toute la Gironde, la Dordogne et les Landes.</p>
+      <ul class="sec-modes">
+        <li><span class="sm-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><strong>À mon bureau de Bordeaux</strong>20 rue Surson</span></li>
+        <li><span class="sm-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg></span><span><strong>À Pujols-sur-Ciron</strong>dans le Sud-Gironde, sur rendez-vous</span></li>
+        <li><span class="sm-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14l-1.5-6.5a2 2 0 0 0-2-1.5h-7a2 2 0 0 0-2 1.5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg></span><span><strong>Chez vous ou au travail</strong>je me déplace</span></li>
+        <li><span class="sm-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></span><span><strong>En visio</strong>partout en France</span></li>
+      </ul>
       <p class="secteurs-m">À Bordeaux (rue Surson), à Pujols-sur-Ciron (Sud-Gironde), chez vous ou en visio. Je me déplace aussi dans les départements voisins.</p>
     </div>
     <div class="secteurs-dep">
       <div><strong>Gironde</strong><p><a href="conseiller-patrimoine-merignac.html">Mérignac</a> · <a href="conseiller-patrimoine-pessac.html">Pessac</a> · <a href="conseiller-patrimoine-talence.html">Talence</a> · <a href="conseiller-patrimoine-le-bouscat.html">Le Bouscat</a> · <a href="conseiller-patrimoine-saint-medard-en-jalles.html">Saint-Médard</a> · <a href="conseiller-patrimoine-libourne.html">Libourne</a> · <a href="conseiller-patrimoine-arcachon.html">Arcachon</a> · <a href="conseiller-patrimoine-langon.html">Langon</a> · <a href="conseiller-patrimoine-la-reole.html">La Réole</a></p></div>
-      <div><strong>Lot-et-Garonne</strong><p><a href="conseiller-patrimoine-marmande.html">Marmande</a></p></div>
+      <div><strong>Lot‑et‑Garonne</strong><p><a href="conseiller-patrimoine-marmande.html">Marmande</a></p></div>
       <div><strong>Dordogne</strong><p><a href="conseiller-patrimoine-perigueux.html">Périgueux</a> · <a href="conseiller-patrimoine-bergerac.html">Bergerac</a></p></div>
       <div><strong>Landes</strong><p><a href="conseiller-patrimoine-mont-de-marsan.html">Mont-de-Marsan</a> · <a href="conseiller-patrimoine-dax.html">Dax</a> · <a href="conseiller-patrimoine-hossegor.html">Hossegor</a></p></div>
       <p class="secteurs-plus">Votre commune n'y figure pas ? Je me déplace aussi dans toutes les communes alentour, et partout en France en visio.</p>
     </div>
-    <div class="secteurs-cols">
-      <div class="sc-card sc-main reveal" style="--d:0.0s"><h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Gironde</h3><ul><li><a href="conseiller-patrimoine-merignac.html">Mérignac</a></li><li><a href="conseiller-patrimoine-pessac.html">Pessac</a></li><li><a href="conseiller-patrimoine-talence.html">Talence</a></li><li><a href="conseiller-patrimoine-le-bouscat.html">Le Bouscat</a></li><li><a href="conseiller-patrimoine-saint-medard-en-jalles.html">Saint-Médard-en-Jalles</a></li><li><a href="conseiller-patrimoine-libourne.html">Libourne</a></li><li><a href="conseiller-patrimoine-arcachon.html">Arcachon et le Bassin</a></li><li><a href="conseiller-patrimoine-langon.html">Langon et le Sud-Gironde</a></li><li><a href="conseiller-patrimoine-la-reole.html">La Réole</a></li></ul></div>
-      <div class="sc-card reveal" style="--d:0.1s"><h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Dordogne</h3><ul><li><a href="conseiller-patrimoine-perigueux.html">Périgueux</a></li><li><a href="conseiller-patrimoine-bergerac.html">Bergerac</a></li></ul></div>
-      <div class="sc-card reveal" style="--d:0.2s"><h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Landes</h3><ul><li><a href="conseiller-patrimoine-mont-de-marsan.html">Mont-de-Marsan</a></li><li><a href="conseiller-patrimoine-dax.html">Dax</a></li><li><a href="conseiller-patrimoine-hossegor.html">Hossegor</a></li></ul></div>
-      <div class="sc-card reveal" style="--d:0.3s"><h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Lot‑et‑Garonne</h3><ul><li><a href="conseiller-patrimoine-marmande.html">Marmande</a></li></ul></div>
-    </div>
-    <p class="secteurs-note">Votre commune n'y figure pas ? Je me déplace dans toutes les communes alentour, et partout en France en visio.</p>
   </div>
 </section>
 
