@@ -796,7 +796,8 @@
     .hero-ctas .btn-outline{display:none}
     .hero{padding:3.5rem 0 4.5rem}
     .hero-lede{margin-bottom:1.6rem}
-    .hero-avis{display:block;margin:0 0 1.5rem;padding:1.1rem 1.3rem;background:#fff;border-radius:12px;border-left:4px solid var(--warm);box-shadow:var(--shadow);max-width:600px}
+    #temoignages{display:none}
+    .hero-avis{display:block;scroll-margin-top:110px;margin:0 0 1.5rem;padding:1.1rem 1.3rem;background:#fff;border-radius:12px;border-left:4px solid var(--warm);box-shadow:var(--shadow);max-width:600px}
     .hero-avis-stars{font-size:.9rem;font-weight:600;color:var(--navy);margin-bottom:.4rem}
     .hero-avis-stars span{color:var(--gold);letter-spacing:.1em;margin-right:.3rem}
     .hero-avis-stars a{color:var(--navy);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
@@ -862,19 +863,21 @@
         <a href="https://calendly.com/partenariat-idcap/30min" class="btn btn-primary" target="_blank" rel="noopener"><span class="lbl-d">Réserver un premier échange · 30 min gratuit</span><span class="lbl-m">Réserver 30 min offertes</span></a>
         <a href="#expertises" class="btn btn-outline">Voir mes expertises</a>
       </div>
-      <figure class="hero-avis" aria-label="Ce que disent mes clients">
+      <figure class="hero-avis" id="avis-haut" aria-label="Ce que disent mes clients">
         <div class="hero-avis-stars"><span aria-hidden="true">★★★★★</span> <a href="https://share.google/KvCwFTLLdypbulPEu" target="_blank" rel="noopener">5,0 · 50 avis Google</a></div>
         <div class="hero-avis-track">
           <blockquote class="on"><p>«&nbsp;Analyse très pertinente de notre situation et propositions concrètes pour avancer. Très bonne approche et bon contact.&nbsp;»</p><figcaption>Fabien L.</figcaption></blockquote>
           <blockquote><p>«&nbsp;J'ai laissé Aurélien s'occuper de mon épargne pour ma retraite et pour l'avenir de mes enfants. Je recommande chaleureusement.&nbsp;»</p><figcaption>Matthieu H., Bordeaux</figcaption></blockquote>
           <blockquote><p>«&nbsp;Un conseiller bienveillant, professionnel, discret et à l'écoute des différents projets !&nbsp;»</p><figcaption>Sophie N., Bordeaux</figcaption></blockquote>
+          <blockquote><p>«&nbsp;Il a pris le temps de comprendre ma situation avant de me proposer des solutions adaptées. Un conseiller disponible, pédagogue et de bon conseil.&nbsp;»</p><figcaption>Pierre T.</figcaption></blockquote>
+          <blockquote><p>«&nbsp;J'ai particulièrement apprécié la qualité de son écoute, sa disponibilité et le temps qu'il a consacré à ma situation.&nbsp;»</p><figcaption>Agathe J.</figcaption></blockquote>
           <blockquote><p>«&nbsp;Aurélien est très professionnel, bienveillant, à l'écoute des attentes. Je le recommande sans hésiter.&nbsp;»</p><figcaption>Laure D., Rouen</figcaption></blockquote>
         </div>
         <div class="hero-avis-nav">
           <button type="button" class="ha-prev" aria-label="Avis précédent">‹</button>
           <span class="ha-dots"></span>
           <button type="button" class="ha-next" aria-label="Avis suivant">›</button>
-          <a href="#temoignages" class="ha-all">Lire tous les avis →</a>
+          <a href="https://share.google/KvCwFTLLdypbulPEu" class="ha-all" target="_blank" rel="noopener">Lire les 50 avis sur Google →</a>
         </div>
       </figure>
       <div class="hero-trust">
@@ -1514,6 +1517,9 @@
     }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
     document.querySelectorAll('.reveal, .trust-strip').forEach(el => io.observe(el));
   })();
+
+  // Sur ordinateur, les liens « Avis clients » mènent à l'encadré du haut
+  if (matchMedia('(min-width:901px)').matches) document.querySelectorAll('a[href="#temoignages"]').forEach(a => a.setAttribute('href', '#avis-haut'));
 
   // Avis du haut de page : défilement toutes les 4,5 s, flèches et points (pas d'auto si « réduire les animations »)
   (function () {
