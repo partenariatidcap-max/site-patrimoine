@@ -818,6 +818,35 @@
   .portrait-zone svg{flex-shrink:0;color:var(--warm);margin-top:.12rem}
   .portrait-zone strong{color:var(--navy);font-weight:600}
   @media (max-width:900px){.portrait-info p.portrait-zone{display:none}}
+  /* Cartes « domaines » : animations au survol et à l'apparition */
+  .expertise-card{overflow:hidden}
+  .expertise-card::before{content:'';position:absolute;left:0;top:0;height:4px;width:100%;background:linear-gradient(90deg,var(--warm),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+  .expertise-card:hover::before{transform:scaleX(1)}
+  .expertise-icon{transition:background .35s,transform .35s,color .35s}
+  .expertise-card:hover .expertise-icon{background:linear-gradient(135deg,var(--warm),#D98E62);color:#fff;transform:rotate(-6deg) scale(1.08)}
+  .expertise-link{transition:letter-spacing .3s,color .3s}
+  .expertise-card:hover .expertise-link{color:var(--warm);letter-spacing:.02em}
+  html.anim .reveal.done{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;transition-delay:0s}
+  @media (prefers-reduced-motion:no-preference){
+    html.anim .expertise-card.reveal .expertise-icon{transform:scale(.4) rotate(-20deg);opacity:0;transition:transform .6s cubic-bezier(.34,1.56,.64,1),opacity .4s;transition-delay:calc(var(--d,0s) + .25s)}
+    html.anim .expertise-card.reveal.in .expertise-icon{transform:none;opacity:1}
+    html.anim .expertise-card.reveal.done .expertise-icon{transition:background .35s,transform .35s,color .35s}
+    html.anim .expertise-card.reveal.done:hover .expertise-icon{transform:rotate(-6deg) scale(1.08)}
+  }
+  /* Méthode : la ligne se trace et les étapes s'allument l'une après l'autre */
+  .step-num{transition:background .4s,color .4s,transform .3s,border-color .4s}
+  .step:hover .step-num{background:var(--warm);border-color:var(--warm);color:#fff;transform:scale(1.08)}
+  @media (min-width:901px) and (prefers-reduced-motion:no-preference){
+    html.anim .method-grid.draw::before{transform:scaleX(0);transform-origin:left;transition:transform 1.6s ease .2s}
+    html.anim .method-grid.draw.in::before{transform:scaleX(1)}
+    html.anim .method-grid.draw.in .step-num{animation:stepOn .5s ease both}
+    html.anim .method-grid.draw.in .step:nth-child(1) .step-num{animation-delay:.3s}
+    html.anim .method-grid.draw.in .step:nth-child(2) .step-num{animation-delay:.6s}
+    html.anim .method-grid.draw.in .step:nth-child(3) .step-num{animation-delay:.9s}
+    html.anim .method-grid.draw.in .step:nth-child(4) .step-num{animation-delay:1.2s}
+    html.anim .method-grid.draw.in .step:nth-child(5) .step-num{animation-delay:1.5s}
+    @keyframes stepOn{0%{transform:scale(1)}50%{transform:scale(1.18);background:var(--gold);color:#fff}100%{transform:scale(1)}}
+  }
 </style>
 <link rel="stylesheet" href="/assets/guide.css?v=4">
 </head>
@@ -1092,7 +1121,7 @@
       <h2>Cinq étapes, à votre rythme</h2>
       <p>Du premier échange au point annuel, vous savez toujours où nous en sommes.</p>
     </div>
-    <div class="method-grid">
+    <div class="method-grid draw">
       <div class="step reveal" style="--d:0.00s">
         <div class="step-num">1</div>
         <h4>Premier échange</h4>
@@ -1508,6 +1537,7 @@
     const io = new IntersectionObserver(entries => entries.forEach(e => {
       if (!e.isIntersecting) return;
       e.target.classList.add('in'); io.unobserve(e.target);
+      const el = e.target; setTimeout(() => el.classList.add('done'), 1400);
       const n = e.target.querySelector('[data-count]');
       if (n) {
         const to = +n.dataset.count, t0 = performance.now();
@@ -1515,7 +1545,7 @@
         requestAnimationFrame(step);
       }
     }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-    document.querySelectorAll('.reveal, .trust-strip').forEach(el => io.observe(el));
+    document.querySelectorAll('.reveal, .trust-strip, .draw').forEach(el => io.observe(el));
   })();
 
   // Sur ordinateur, les liens « Avis clients » mènent à l'encadré du haut
