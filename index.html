@@ -858,8 +858,16 @@
   /* Rythme des fonds en bas de page : blanc / crème en alternance */
   #guides{background:var(--warm-soft);background:linear-gradient(180deg,var(--cream),var(--warm-soft))}
   #guides .guide-offer{box-shadow:0 18px 40px -18px rgba(31,58,95,.28);border-color:#ead9c8;border-top:4px solid var(--warm)}
-  #articles .article-card{box-shadow:0 6px 18px -12px rgba(31,58,95,.25);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-  #articles .article-card:hover{transform:translateY(-4px);box-shadow:0 16px 30px -16px rgba(31,58,95,.35);border-color:var(--gold)}
+  /* Cartes d'articles : mêmes effets que les cartes « stratégie » */
+  #articles .article-card{position:relative;overflow:hidden;box-shadow:0 6px 18px -12px rgba(31,58,95,.25);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+  #articles .article-card::before{content:'';position:absolute;left:0;top:0;height:4px;width:100%;background:linear-gradient(90deg,var(--warm),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+  #articles .article-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--gold-light)}
+  #articles .article-card:hover::before{transform:scaleX(1)}
+  #articles .article-card .cat{transition:color .3s}
+  #articles .article-card:hover .cat{color:var(--warm)}
+  #articles .article-card .card-link{transition:color .3s,letter-spacing .3s}
+  #articles .article-card:hover .card-link{color:var(--warm);letter-spacing:.02em}
+  @media (max-width:900px){#articles .article-card:hover{transform:none}}
 </style>
 <link rel="stylesheet" href="/assets/guide.css?v=4">
 </head>
@@ -1250,21 +1258,21 @@
       <p>Des analyses claires sur l'épargne, la fiscalité et la transmission, mises à jour au fil de l'actualité.</p>
     </div>
     <div class="articles-grid">
-<a href="abattement-assurance-vie-2027.html" class="article-card">
+<a href="abattement-assurance-vie-2027.html" class="article-card reveal" style="--d:0.00s">
   <span class="cat">ASSURANCE-VIE & TRANSMISSION</span>
   <h3>Abattement assurance-vie : le Sénat vote 100 000 € au lieu de 152 500 €</h3>
   <span class="card-date"><time datetime="2026-11-26">26 novembre 2026</time></span>
   <p>Le Sénat a voté le 25 novembre la baisse de 152 500 € à 100 000 € par bénéficiaire. Pas encore la loi : qui serait concerné, ce qui ne change pas, exemple chiffré.</p>
   <span class="card-link">Lire l'article →</span>
 </a>
-<a href="deficit-foncier-bordeaux.html" class="article-card">
+<a href="deficit-foncier-bordeaux.html" class="article-card reveal" style="--d:0.12s">
   <span class="cat">IMMOBILIER & FISCALITÉ</span>
   <h3>Déficit foncier à Bordeaux : réduire ses impôts grâce aux travaux</h3>
   <span class="card-date"><time datetime="2026-11-24">24 novembre 2026</time></span>
   <p>Jusqu'à 10 700 € déduits de votre revenu chaque année grâce aux travaux dans un logement loué : les règles, un exemple chiffré et le cas des logements anciens de Bordeaux.</p>
   <span class="card-link">Lire l'article →</span>
 </a>
-<a href="loi-de-finances-2027-epargne.html" class="article-card">
+<a href="loi-de-finances-2027-epargne.html" class="article-card reveal" style="--d:0.24s">
   <span class="cat">FISCALITÉ & ÉPARGNE</span>
   <h3>Loi de finances 2027 et épargne : ce qui est voté, ce qui ne l'est pas</h3>
   <span class="card-date"><time datetime="2026-11-26">Mis à jour le 26 novembre 2026</time></span>
