@@ -1582,12 +1582,17 @@
 
   // Mobile : la section À propos se déplie sous le texte d'accueil (« Lire plus »)
   const heroMore = document.querySelector('.hero-more'), slot = document.getElementById('aboutSlot'), about = document.getElementById('a-propos');
-  if (heroMore && slot && about && matchMedia('(max-width:900px)').matches) {
-    slot.appendChild(about);
+  if (heroMore && slot && about) {
+    const mq = matchMedia('(max-width:900px)'), home = document.createComment('a-propos');
+    about.parentNode.insertBefore(home, about);
     const setOpen = open => { about.classList.toggle('open', open); heroMore.textContent = open ? 'Réduire' : 'Lire plus'; heroMore.setAttribute('aria-expanded', String(open)); };
+    // Replace À propos à sa place d'origine dès que la fenêtre repasse en largeur ordinateur (et inversement)
+    const place = () => { if (mq.matches) slot.appendChild(about); else home.parentNode.insertBefore(about, home.nextSibling); };
+    place();
+    if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
     heroMore.addEventListener('click', () => { const open = !about.classList.contains('open'); setOpen(open); if (!open) heroMore.scrollIntoView({block:'center'}); });
-    document.querySelectorAll('a[href="#a-propos"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); setOpen(true); heroMore.scrollIntoView({behavior:'smooth', block:'start'}); }));
-    if (location.hash === '#a-propos') setOpen(true);
+    document.querySelectorAll('a[href="#a-propos"]').forEach(a => a.addEventListener('click', e => { if (!mq.matches) return; e.preventDefault(); setOpen(true); heroMore.scrollIntoView({behavior:'smooth', block:'start'}); }));
+    if (mq.matches && location.hash === '#a-propos') setOpen(true);
   }
 
   // À propos : « Lire la suite » sur mobile
