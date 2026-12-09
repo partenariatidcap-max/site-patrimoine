@@ -785,6 +785,27 @@
     .testimonial p.avis-titre{font-size:1.12rem}
     .hero-hello{font-size:1rem;margin-bottom:.2rem}
   }
+  /* Haut de page ordinateur : photo/vidéo à gauche, texte et avis à droite */
+  .hero-avis{display:none}
+  @media (min-width:901px){
+    .hero-grid{grid-template-columns:1fr 1.25fr}
+    .hero-grid>.portrait-card{order:-1;transform:rotate(1.5deg)}
+    .hero-grid>.portrait-card:hover{transform:rotate(0)}
+    .hero-trust .trust-desktop{display:none}
+    .hero-ctas{margin-bottom:1.5rem}
+    .hero-ctas .btn-outline{display:none}
+    .hero{padding:3.5rem 0 4.5rem}
+    .hero-lede{margin-bottom:1.6rem}
+    .hero-avis{display:block;margin:0 0 1.5rem;padding:1.1rem 1.3rem;background:#fff;border-radius:12px;border-left:4px solid var(--warm);box-shadow:var(--shadow);max-width:600px}
+    .hero-avis-stars{font-size:.9rem;font-weight:600;color:var(--navy);margin-bottom:.4rem}
+    .hero-avis-stars span{color:var(--gold);letter-spacing:.1em;margin-right:.3rem}
+    .hero-avis-stars a{color:var(--navy);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+    .hero-avis-track{display:grid}
+    .hero-avis blockquote{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+    .hero-avis blockquote.on{opacity:1;visibility:visible}
+    .hero-avis blockquote p{font-family:'Playfair Display',Georgia,serif;font-style:italic;color:var(--ink);font-size:1.05rem;line-height:1.5;margin-bottom:.35rem}
+    .hero-avis figcaption{font-size:.85rem;color:var(--ink-soft);font-weight:600}
+  }
 </style>
 <link rel="stylesheet" href="/assets/guide.css?v=4">
 </head>
@@ -822,9 +843,7 @@
       <h1>Conseiller en gestion de patrimoine <span class="accent">à Bordeaux</span></h1>
       <p class="hero-quick"><a href="https://share.google/KvCwFTLLdypbulPEu" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span> 5,0 · 50 avis Google</a><a href="tel:+33620880909">📞 06 20 88 09 09</a></p>
       <p class="hero-tagline">Votre patrimoine mérite un conseiller qui vous connaît vraiment.</p>
-      <p class="hero-lede hero-lede-d">
-        Depuis 2019, j'aide les familles, les dirigeants et les professions libérales de Gironde (et d'ailleurs) à organiser, protéger et développer leur patrimoine, avec des mots simples et sans jargon. Libre du choix de mes partenaires, <a href="transparence-remuneration.html">transparent sur ma rémunération</a>, et <strong>sans honoraires dans la grande majorité des cas</strong>.
-      </p>
+      <p class="hero-lede hero-lede-d">Depuis 2019, j'aide familles, dirigeants et professions libérales à organiser, protéger et développer leur patrimoine, avec des mots simples. <a href="transparence-remuneration.html">Transparent sur ma rémunération</a>, et <strong>sans honoraires dans la grande majorité des cas</strong>.</p>
       <p class="hero-lede hero-lede-m">Depuis 2019, j'accompagne particuliers, dirigeants et professions libérales en Gironde. Libre du choix de mes partenaires, <a href="transparence-remuneration.html">transparent sur ma rémunération</a>.</p>
       <button type="button" class="hero-more" aria-controls="a-propos" aria-expanded="false">Lire plus</button>
       <div id="aboutSlot"></div>
@@ -832,6 +851,15 @@
         <a href="https://calendly.com/partenariat-idcap/30min" class="btn btn-primary" target="_blank" rel="noopener"><span class="lbl-d">Réserver un premier échange · 30 min gratuit</span><span class="lbl-m">Réserver 30 min offertes</span></a>
         <a href="#expertises" class="btn btn-outline">Voir mes expertises</a>
       </div>
+      <figure class="hero-avis" aria-label="Ce que disent mes clients">
+        <div class="hero-avis-stars"><span aria-hidden="true">★★★★★</span> <a href="https://share.google/KvCwFTLLdypbulPEu" target="_blank" rel="noopener">5,0 · 50 avis Google</a></div>
+        <div class="hero-avis-track">
+          <blockquote class="on"><p>«&nbsp;Analyse très pertinente de notre situation et propositions concrètes pour avancer. Très bonne approche et bon contact.&nbsp;»</p><figcaption>Fabien L.</figcaption></blockquote>
+          <blockquote><p>«&nbsp;J'ai laissé Aurélien s'occuper de mon épargne pour ma retraite et pour l'avenir de mes enfants. Je recommande chaleureusement.&nbsp;»</p><figcaption>Matthieu H., Bordeaux</figcaption></blockquote>
+          <blockquote><p>«&nbsp;Un conseiller bienveillant, professionnel, discret et à l'écoute des différents projets !&nbsp;»</p><figcaption>Sophie N., Bordeaux</figcaption></blockquote>
+          <blockquote><p>«&nbsp;Aurélien est très professionnel, bienveillant, à l'écoute des attentes. Je le recommande sans hésiter.&nbsp;»</p><figcaption>Laure D., Rouen</figcaption></blockquote>
+        </div>
+      </figure>
       <div class="hero-trust">
         <div class="trust-item">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
@@ -1472,6 +1500,18 @@
       }
     }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
     document.querySelectorAll('.reveal, .trust-strip').forEach(el => io.observe(el));
+  })();
+
+  // Avis du haut de page : un avis toutes les 6 s (arrêté si « réduire les animations »)
+  (function () {
+    const q = document.querySelectorAll('.hero-avis blockquote');
+    if (q.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let i = 0, t = null;
+    const box = document.querySelector('.hero-avis');
+    const go = () => { q[i].classList.remove('on'); i = (i + 1) % q.length; q[i].classList.add('on'); };
+    const start = () => { if (!t) t = setInterval(go, 6000); }, stop = () => { clearInterval(t); t = null; };
+    box.addEventListener('mouseenter', stop); box.addEventListener('mouseleave', start);
+    start();
   })();
 
   // Mobile nav toggle
