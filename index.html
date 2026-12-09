@@ -805,6 +805,13 @@
     .hero-avis blockquote.on{opacity:1;visibility:visible}
     .hero-avis blockquote p{font-family:'Playfair Display',Georgia,serif;font-style:italic;color:var(--ink);font-size:1.05rem;line-height:1.5;margin-bottom:.35rem}
     .hero-avis figcaption{font-size:.85rem;color:var(--ink-soft);font-weight:600}
+    .hero-avis-nav{display:flex;align-items:center;gap:.5rem;margin-top:.7rem;padding-top:.6rem;border-top:1px solid var(--line)}
+    .hero-avis-nav button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:1.2rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
+    .hero-avis-nav button:hover{background:var(--navy);color:#fff}
+    .ha-dots{display:flex;gap:.35rem}
+    .ha-dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
+    .ha-dots i.on{background:var(--warm);transform:scale(1.25)}
+    .ha-all{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--gold-dark);text-decoration:underline;text-underline-offset:3px}
   }
   .portrait-info p.portrait-zone{display:flex;gap:.5rem;align-items:flex-start;margin:.9rem 0 0;padding-top:.9rem;border-top:1px dashed var(--line);font-size:.88rem;line-height:1.45;color:var(--ink-soft)}
   .portrait-zone svg{flex-shrink:0;color:var(--warm);margin-top:.12rem}
@@ -862,6 +869,12 @@
           <blockquote><p>«&nbsp;J'ai laissé Aurélien s'occuper de mon épargne pour ma retraite et pour l'avenir de mes enfants. Je recommande chaleureusement.&nbsp;»</p><figcaption>Matthieu H., Bordeaux</figcaption></blockquote>
           <blockquote><p>«&nbsp;Un conseiller bienveillant, professionnel, discret et à l'écoute des différents projets !&nbsp;»</p><figcaption>Sophie N., Bordeaux</figcaption></blockquote>
           <blockquote><p>«&nbsp;Aurélien est très professionnel, bienveillant, à l'écoute des attentes. Je le recommande sans hésiter.&nbsp;»</p><figcaption>Laure D., Rouen</figcaption></blockquote>
+        </div>
+        <div class="hero-avis-nav">
+          <button type="button" class="ha-prev" aria-label="Avis précédent">‹</button>
+          <span class="ha-dots"></span>
+          <button type="button" class="ha-next" aria-label="Avis suivant">›</button>
+          <a href="#temoignages" class="ha-all">Lire tous les avis →</a>
         </div>
       </figure>
       <div class="hero-trust">
@@ -1502,14 +1515,19 @@
     document.querySelectorAll('.reveal, .trust-strip').forEach(el => io.observe(el));
   })();
 
-  // Avis du haut de page : un avis toutes les 6 s (arrêté si « réduire les animations »)
+  // Avis du haut de page : défilement toutes les 4,5 s, flèches et points (pas d'auto si « réduire les animations »)
   (function () {
-    const q = document.querySelectorAll('.hero-avis blockquote');
-    if (q.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let i = 0, t = null;
     const box = document.querySelector('.hero-avis');
-    const go = () => { q[i].classList.remove('on'); i = (i + 1) % q.length; q[i].classList.add('on'); };
-    const start = () => { if (!t) t = setInterval(go, 6000); }, stop = () => { clearInterval(t); t = null; };
+    if (!box) return;
+    const q = box.querySelectorAll('blockquote'), dots = box.querySelector('.ha-dots');
+    let i = 0, t = null;
+    q.forEach(() => dots.appendChild(document.createElement('i')));
+    const show = n => { q[i].classList.remove('on'); dots.children[i].classList.remove('on'); i = (n + q.length) % q.length; q[i].classList.add('on'); dots.children[i].classList.add('on'); };
+    show(0);
+    const auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const start = () => { if (auto && !t) t = setInterval(() => show(i + 1), 4500); }, stop = () => { clearInterval(t); t = null; };
+    box.querySelector('.ha-prev').addEventListener('click', () => { stop(); show(i - 1); start(); });
+    box.querySelector('.ha-next').addEventListener('click', () => { stop(); show(i + 1); start(); });
     box.addEventListener('mouseenter', stop); box.addEventListener('mouseleave', start);
     start();
   })();
