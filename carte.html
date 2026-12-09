@@ -89,6 +89,24 @@ h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.75re
 .legal{margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.74rem;line-height:1.55;color:var(--ink-soft);text-align:center}
 .legal a{color:var(--navy)}
 .review{display:block;text-align:center;margin-top:1.2rem;font-size:.88rem;color:var(--navy);font-weight:500}
+
+/* Échange de coordonnées (envoi Formspree, même boîte que le formulaire de contact) */
+.swap{margin-top:1.5rem;border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.15rem;background:#fff}
+.swap h2{font-family:'Playfair Display',Georgia,serif;font-size:1.15rem;color:var(--navy);margin-bottom:.2rem}
+.swap .sub{font-size:.85rem;color:var(--ink-soft);margin-bottom:.9rem}
+.swap .row{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.swap label.f{display:block;font-size:.78rem;font-weight:600;color:var(--navy);margin-bottom:.55rem}
+.swap input[type=text],.swap input[type=tel],.swap input[type=email]{display:block;width:100%;margin-top:.25rem;padding:.7rem .75rem;border:1px solid var(--line);border-radius:9px;font:400 16px 'Inter',sans-serif;color:var(--ink);background:var(--cream)}
+.swap input:focus{outline:2px solid var(--gold);outline-offset:1px;background:#fff}
+.swap .ok{display:flex;gap:.55rem;align-items:flex-start;font-size:.76rem;line-height:1.45;color:var(--ink-soft);margin:.3rem 0 .9rem}
+.swap .ok input{margin-top:.15rem;width:16px;height:16px;accent-color:var(--navy);flex-shrink:0}
+.swap button{width:100%;padding:.9rem;border:0;border-radius:10px;background:var(--navy);color:#fff;font:600 .98rem 'Inter',sans-serif;cursor:pointer}
+.swap button:hover,.swap button:focus-visible{background:var(--navy-dark)}
+.swap button:disabled{opacity:.6}
+.swap .done{text-align:center;padding:.6rem 0}
+.swap .done strong{display:block;font-family:'Playfair Display',Georgia,serif;font-size:1.1rem;color:var(--navy);margin-bottom:.3rem}
+.swap .err{font-size:.8rem;color:#9b2c2c;margin-top:.5rem}
+.hp{position:absolute;left:-9999px}
 </style>
 </head>
 <body>
@@ -138,6 +156,25 @@ h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.75re
       </div>
     </div>
 
+    <section class="swap" id="echange" aria-labelledby="swap-title">
+      <h2 id="swap-title">Échangeons nos coordonnées</h2>
+      <p class="sub">Laissez-moi les vôtres : je vous recontacte, sans engagement.</p>
+      <form id="swap-form" action="https://formspree.io/f/xqejaavq" method="POST">
+        <input type="hidden" name="_subject" value="Nouveau contact via la carte de visite">
+        <input type="hidden" name="source" value="Carte de visite">
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="row">
+          <label class="f">Prénom<input type="text" name="prenom" autocomplete="given-name" required></label>
+          <label class="f">Nom<input type="text" name="nom" autocomplete="family-name" required></label>
+        </div>
+        <label class="f">Téléphone <span style="font-weight:400;color:var(--ink-soft)">(facultatif)</span><input type="tel" name="telephone" autocomplete="tel" inputmode="tel"></label>
+        <label class="f">E-mail<input type="email" name="email" autocomplete="email" required></label>
+        <label class="ok"><input type="checkbox" name="accord_recontact" value="oui" required><span>J'accepte qu'Aurélien Dewitte conserve ces coordonnées pour me recontacter par téléphone ou e-mail. <a href="/confidentialite.html">Confidentialité</a></span></label>
+        <button type="submit">Envoyer mes coordonnées</button>
+        <p class="err" id="swap-err" role="alert" hidden>L'envoi n'a pas abouti. Réessayez, ou appelez le 06 20 88 09 09.</p>
+      </form>
+    </section>
+
     <div class="share-row">
       <button class="ghost" type="button" id="btn-qr" aria-expanded="false" aria-controls="qr">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h4v4h-4"/></svg>
@@ -177,6 +214,25 @@ h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.75re
 (function () {
   var url = 'https://aurelien-dewitte-patrimoine.fr/carte';
   var toast = document.getElementById('toast');
+  /* Échange de coordonnées : envoi à Formspree sans quitter la carte */
+  var sf = document.getElementById('swap-form');
+  sf.addEventListener('submit', function (e) {
+    if (!window.fetch || !window.FormData) return;
+    e.preventDefault();
+    var btn = sf.querySelector('button'), err = document.getElementById('swap-err');
+    err.hidden = true; btn.disabled = true; btn.textContent = 'Envoi…';
+    fetch(sf.action, { method: 'POST', body: new FormData(sf), headers: { Accept: 'application/json' } })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        var prenom = (sf.querySelector('[name=prenom]').value || '').trim();
+        var d = document.createElement('div'); d.className = 'done'; d.setAttribute('role', 'status');
+        var t = document.createElement('strong'); t.textContent = 'Merci' + (prenom ? ' ' + prenom : '') + ' !';
+        var p = document.createElement('p'); p.textContent = 'Vos coordonnées me sont bien parvenues. Je vous recontacte très vite.';
+        d.appendChild(t); d.appendChild(p); sf.replaceWith(d);
+      })
+      .catch(function () { btn.disabled = false; btn.textContent = 'Envoyer mes coordonnées'; err.hidden = false; });
+  });
+
   function say(t) { toast.textContent = t; setTimeout(function () { toast.textContent = ''; }, 3500); }
 
   var btnQr = document.getElementById('btn-qr'), qr = document.getElementById('qr');
