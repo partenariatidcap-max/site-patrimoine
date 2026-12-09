@@ -494,7 +494,7 @@
   .calendly-box{
     background:#fff;border-radius:14px;padding:2rem;
     box-shadow:var(--shadow);text-align:center;
-    border:2px dashed var(--gold-light);
+    border:1px solid #E3D7C1;
   }
   .calendly-box h3{color:var(--navy);margin-bottom:.6rem;font-family:'Playfair Display';font-size:1.5rem}
   .calendly-box p{margin-bottom:1.3rem;font-size:.95rem}
@@ -917,6 +917,32 @@
   }
   @keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){.faq details,.faq details::before,.faq summary::after{transition:none!important}.faq details[open] > div{animation:none}}
+
+  /* Bloc contact (ordinateur) : coordonnées en encadré, carte compacte, calendrier sans pointillés */
+  .ci-ico{display:none}
+  @media (min-width:901px){
+    #contact .contact-grid{gap:2.5rem;align-items:start}
+    .contact-info > div{margin:0;padding:1.05rem 1.4rem;background:#fff;border:1px solid #E3D7C1;border-top:0;transition:background .25s}
+    .contact-info > div:first-child{border-top:1px solid #E3D7C1;border-radius:16px 16px 0 0}
+    .contact-info > div:nth-child(4){border-radius:0 0 16px 16px;box-shadow:0 18px 40px -24px rgba(31,58,95,.35)}
+    .contact-info > div:nth-child(-n+4):hover{background:#FDFBF7}
+    .contact-info > div:last-child{margin-top:1.6rem;padding:0;background:none;border:0}
+    .contact-info h3{display:flex;align-items:center;gap:.6rem;font-size:.74rem;letter-spacing:.12em;color:var(--gold-dark);margin-bottom:.35rem}
+    .ci-ico{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--warm-soft);color:var(--warm);flex-shrink:0;transition:transform .3s,background .3s,color .3s}
+    .contact-info > div:hover .ci-ico{background:var(--warm);color:#fff;transform:rotate(-8deg) scale(1.06)}
+    .contact-info p,.contact-info a{font-size:1rem}
+    .contact-info > div > p{padding-left:calc(32px + .6rem)}
+    .contact-info a[href^="tel"]{font-size:1.25rem;font-weight:700;color:var(--navy)}
+    .contact-info a[href^="mailto"]{font-weight:600;color:var(--navy)}
+    .contact-info a[href^="tel"]:hover,.contact-info a[href^="mailto"]:hover{color:var(--warm)}
+    .carte-fiche{aspect-ratio:16/9;border-color:#E3D7C1;background-color:var(--cream);background-image:radial-gradient(circle at 30% 40%,rgba(194,103,63,.10),transparent 45%),repeating-linear-gradient(0deg,transparent 0 31px,rgba(31,58,95,.05) 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,rgba(31,58,95,.05) 31px 32px)}
+    .carte-fiche.carte-on{background-image:none}
+    .carte-fiche p{max-width:400px}
+    .calendly-box{border:1px solid #E3D7C1;border-radius:16px;box-shadow:0 18px 40px -24px rgba(31,58,95,.35);position:relative;overflow:hidden}
+    .calendly-box::before{content:'';position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--warm),var(--gold))}
+    #contact form{margin-top:2.2rem}
+    .carte-fiche p a{color:var(--navy);font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+  }
 </style>
 <link rel="stylesheet" href="/assets/guide.css?v=4">
 </head>
@@ -1434,23 +1460,23 @@
     <div class="contact-grid">
       <div class="contact-info">
         <div>
-          <h3>Téléphone</h3>
+          <h3><span class="ci-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>Téléphone</h3>
           <p><a href="tel:+33620880909">06 20 88 09 09</a></p>
         </div>
         <div>
-          <h3>Email</h3>
+          <h3><span class="ci-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>Email</h3>
           <p><a href="mailto:aurelien.dewitte@id-cap-mia.fr">aurelien.dewitte@id-cap-mia.fr</a></p>
         </div>
         <div>
-          <h3>Où se rencontrer</h3>
-          <p>Bureau : 20 rue Surson, 33300 Bordeaux (<a href="https://www.google.com/maps/search/?api=1&amp;query=20+rue+Surson+33300+Bordeaux" target="_blank" rel="noopener">voir le plan</a>)<br>Sud-Gironde : 107 route du Sauvignon, 33210 Pujols-sur-Ciron, sur rendez-vous (<a href="https://www.google.com/maps/search/?api=1&amp;query=107+route+du+Sauvignon+33210+Pujols-sur-Ciron" target="_blank" rel="noopener">voir le plan</a>)<br>Ou à votre domicile · lieu de travail · visio</p>
+          <h3><span class="ci-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Où se rencontrer</h3>
+          <p>Bureau : 20 rue Surson, 33300 Bordeaux (<a href="https://www.google.com/maps/search/?api=1&amp;query=20+rue+Surson+33300+Bordeaux" target="_blank" rel="noopener">voir le plan</a>)<br>Sud-Gironde : 107 route du Sauvignon, 33210 Pujols-sur-Ciron (<a href="https://www.google.com/maps/search/?api=1&amp;query=107+route+du+Sauvignon+33210+Pujols-sur-Ciron" target="_blank" rel="noopener">voir le plan</a>)<br>Ou chez vous, sur votre lieu de travail, en visio<br><strong>Toujours sur rendez-vous</strong></p>
         </div>
         <div>
-          <h3>Disponibilités</h3>
+          <h3><span class="ci-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Disponibilités</h3>
           <p>Lundi – samedi : 9 h – 20 h<br>Dimanche : fermé</p>
         </div>
         <div>
-          <h3>Ma fiche Google</h3>
+          <h3><span class="ci-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span>Ma fiche Google</h3>
           <div class="carte-fiche" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1454680.3784165757!2d-1.3615523190437773!3d44.59349481252218!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa06d9df9edbd08d1%3A0x125737430b0e8cbe!2sAur%C3%A9lien%20Dewitte%20-%20Conseil%20en%20gestion%20de%20patrimoine!5e0!3m2!1sfr!2sfr!4v1793270937117!5m2!1sfr!2sfr">
             <p>J'interviens en Gironde, Dordogne, Landes et Lot-et-Garonne. Afficher la carte charge Google Maps, qui dépose ses propres cookies.</p>
             <button type="button" class="btn btn-primary" data-carte-load>Afficher la carte</button>
