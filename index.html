@@ -894,6 +894,22 @@
   .secteurs-note{text-align:center;margin:1.4rem auto 0;font-size:.92rem;color:var(--ink-soft)}
   @media (max-width:1000px){.secteurs-cols{grid-template-columns:1fr 1fr}}
   @media (max-width:900px){.secteurs-cols,.secteurs-note{display:none}}
+
+  /* FAQ animée (ordinateur) */
+  @media (min-width:901px){
+    .faq details{position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s,background .3s}
+    .faq details::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--warm),var(--gold));transform:scaleY(0);transform-origin:top;transition:transform .35s ease}
+    .faq details:hover{transform:translateX(4px);border-color:var(--gold-light);box-shadow:0 10px 24px -16px rgba(31,58,95,.35)}
+    .faq details:hover::before,.faq details[open]::before{transform:scaleY(1)}
+    .faq details[open]{background:#fff;border-color:var(--gold-light);box-shadow:var(--shadow-lg)}
+    .faq summary{transition:color .25s}
+    .faq details:hover summary,.faq details[open] summary{color:var(--warm)}
+    .faq summary::after{transition:transform .3s ease,color .3s;color:var(--warm)}
+    .faq details[open] summary::after{transform:rotate(45deg)}
+    .faq details[open] > div{animation:faqIn .35s ease}
+  }
+  @keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.faq details,.faq details::before,.faq summary::after{transition:none!important}.faq details[open] > div{animation:none}}
 </style>
 <link rel="stylesheet" href="/assets/guide.css?v=4">
 </head>
@@ -1371,27 +1387,27 @@
       <h2>Les questions qu'on me pose le plus souvent</h2>
     </div>
     <div class="faq">
-      <details>
+      <details class="reveal" style="--d:0.00s">
         <summary>Combien coûte un accompagnement patrimonial&nbsp;?</summary>
         <div>Le premier échange de 30 minutes est gratuit et sans engagement. Au-delà, <strong>dans la grande majorité des cas, mon accompagnement se fait sans honoraires</strong> : je suis rémunéré par les compagnies d'assurance et les partenaires financiers via des commissions, perçues uniquement si vous décidez de mettre en place une solution. Vous bénéficiez ainsi d'un conseil complet (audit, stratégie, mise en œuvre, suivi annuel) sans honoraires dans la grande majorité des cas. Quelques missions très spécifiques peuvent exceptionnellement faire l'objet d'honoraires forfaitaires (audit pur sans souscription, dossier successoral complexe à fort enjeu) ; ils sont toujours présentés et signés avant tout démarrage, conformément au code de déontologie CNCGP.</div>
       </details>
-      <details>
+      <details class="reveal" style="--d:0.08s">
         <summary>Êtes-vous lié à une banque ou à une compagnie d'assurance&nbsp;?</summary>
         <div>Non : je ne suis salarié d'aucune banque ni compagnie d'assurance. Je sélectionne pour chaque client, parmi une large gamme de partenaires, les solutions les mieux adaptées à votre profil. Mes recommandations ne sont jamais dictées par un quota commercial. En toute transparence : j'exerce en tant que mandataire d'intermédiaire en assurance (MIA) pour le compte d'ID CAP, et je suis rémunéré principalement par commissions, comme expliqué ci-dessus.</div>
       </details>
-      <details>
+      <details class="reveal" style="--d:0.16s">
         <summary>Comment se passe un premier rendez-vous&nbsp;?</summary>
         <div>Le premier rendez-vous dure environ 30 minutes, par téléphone ou en visioconférence. Il se déroule en trois temps. <strong>D'abord, je me présente</strong> ainsi que le cabinet, ses partenaires et son cadre réglementaire. <strong>Ensuite, nous définissons ensemble votre situation idéale</strong> — vos projets, vos objectifs patrimoniaux à court et long terme. <strong>Enfin, nous établissons votre situation actuelle</strong> : organisation patrimoniale, revenus, fiscalité, contraintes spécifiques. Ce premier échange sert à collecter les informations nécessaires à l'étude de votre dossier. <strong>Un second rendez-vous est ensuite organisé pour vous présenter un bilan complet et des recommandations concrètes</strong> — sans aucun engagement de votre part.</div>
       </details>
-      <details>
+      <details class="reveal" style="--d:0.24s">
         <summary>À partir de quel patrimoine est-ce pertinent&nbsp;?</summary>
         <div><strong>Aucun seuil minimum.</strong> Mon ambition est de rendre la gestion de patrimoine accessible à tous, quel que soit votre niveau de revenus ou de patrimoine. Mon premier contrat d'épargne pour un nouveau client peut démarrer à <strong>50 €/mois</strong>. L'accompagnement s'adapte aussi bien aux jeunes actifs qui commencent à se constituer un patrimoine qu'aux dirigeants préparant la cession de leur entreprise. Le bon moment pour s'occuper de son patrimoine, c'est dès que l'on commence à se poser la question.</div>
       </details>
-      <details>
+      <details class="reveal" style="--d:0.32s">
         <summary>Travaillez-vous à distance&nbsp;?</summary>
         <div>Oui. <strong>Je viens à votre rencontre</strong> : à votre domicile, sur votre lieu de travail, ou dans mon bureau accessible au <strong>20 rue Surson, 33300 Bordeaux</strong>. Pour les échanges à distance ou si vous habitez en dehors de la métropole bordelaise, les rendez-vous se font en <strong>visioconférence</strong>, partout en France. Dans le Sud-Gironde, je vous reçois aussi <strong>sur rendez-vous à Pujols-sur-Ciron</strong> (107 route du Sauvignon, 33210), à quelques minutes de Langon.</div>
       </details>
-      <details>
+      <details class="reveal" style="--d:0.40s">
         <summary>Quelles garanties réglementaires&nbsp;?</summary>
         <div>Je suis inscrit à l'ORIAS sous le n° 19 002 406 en qualité de Mandataire d'Intermédiaire en Assurance, mandataire d'ID CAP. Membre de la CNCGP depuis 2023. Mon activité est soumise au contrôle de l'ACPR. Je ne suis pas inscrit en qualité de conseiller en investissements financiers (CIF) : les placements qui relèvent de ce statut sont proposés par l'intermédiaire de partenaires habilités. Responsabilité civile professionnelle MSIG Europe SE : 1 565 000 € par sinistre.</div>
       </details>
