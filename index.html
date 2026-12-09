@@ -940,7 +940,8 @@
     .carte-fiche p{max-width:400px}
     .calendly-box{border:1px solid #E3D7C1;border-radius:16px;box-shadow:0 18px 40px -24px rgba(31,58,95,.35);position:relative;overflow:hidden}
     .calendly-box::before{content:'';position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--warm),var(--gold))}
-    #contact form{margin-top:2.2rem}
+    #contact .contact-right{display:flex;flex-direction:column;gap:1.6rem}
+    #contact form{margin-top:0;background:#fff;border:1px solid #E3D7C1;border-radius:16px;padding:1.6rem 1.6rem 1.2rem;box-shadow:0 18px 40px -24px rgba(31,58,95,.35)}
     .carte-fiche p a{color:var(--navy);font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
   }
 </style>
@@ -1477,11 +1478,10 @@
           <p class="ci-gbp"><a href="https://share.google/KvCwFTLLdypbulPEu" target="_blank" rel="noopener">Voir ma fiche Google et ses 51 avis →</a></p>
         </div>
       </div>
-      <div>
+      <div class="contact-right">
         <div class="calendly-box">
           <h3>Réservez votre créneau en ligne</h3>
           <p>Choisissez directement l'horaire qui vous arrange. Confirmation immédiate par email.</p>
-          <div id="calendly-inline" class="calendly-inline" data-url="https://calendly.com/partenariat-idcap/30min" data-desktop-only hidden></div>
           <a href="https://calendly.com/partenariat-idcap/30min" class="btn btn-primary calendly-fallback" target="_blank" rel="noopener">Choisir mon créneau</a>
         </div>
         <form action="https://formspree.io/f/xqejaavq" method="POST">
