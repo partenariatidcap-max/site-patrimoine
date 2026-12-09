@@ -868,6 +868,13 @@
   #articles .article-card .card-link{transition:color .3s,letter-spacing .3s}
   #articles .article-card:hover .card-link{color:var(--warm);letter-spacing:.02em}
   @media (max-width:900px){#articles .article-card:hover{transform:none}}
+
+  /* Liens « Mon accompagnement dédié » plus visibles */
+  .audience-list span a{color:var(--navy);font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
+  .audience-list span a.aud-cta{display:flex;width:fit-content;align-items:center;gap:.35rem;margin-top:.55rem;padding:.35rem .85rem;border:1.5px solid var(--warm);border-radius:999px;color:var(--warm);text-decoration:none;font-size:.9rem;transition:background .25s,color .25s}
+  .audience-list span a.aud-cta span{display:inline;color:inherit;font-size:inherit;transition:transform .25s}
+  .audience-list span a.aud-cta:hover{background:var(--warm);color:#fff}
+  .audience-list span a.aud-cta:hover span{transform:translateX(4px)}
 </style>
 <link rel="stylesheet" href="/assets/guide.css?v=4">
 </head>
@@ -1213,19 +1220,19 @@
       <ul class="audience-list">
         <li>
           <span class="check">✓</span>
-          <div><strong>Particuliers & familles</strong><span>Structurer son épargne, <a href="preparer-sa-retraite-bordeaux.html">préparer sa retraite</a>, organiser sa succession. <a href="cgp-retraites-bordeaux.html">Retraités : mon accompagnement dédié →</a></span></div>
+          <div><strong>Particuliers & familles</strong><span>Structurer son épargne, <a href="preparer-sa-retraite-bordeaux.html">préparer sa retraite</a>, organiser sa succession. <a class="aud-cta" href="cgp-retraites-bordeaux.html">Retraités : mon accompagnement dédié <span aria-hidden="true">→</span></a></span></div>
         </li>
         <li>
           <span class="check">✓</span>
-          <div><strong>Chefs d'entreprise & dirigeants</strong><span>Optimisation de la rémunération, holding, préparation de la cession. <a href="cgp-chefs-entreprise-bordeaux.html">Mon accompagnement dédié →</a></span></div>
+          <div><strong>Chefs d'entreprise & dirigeants</strong><span>Optimisation de la rémunération, holding, préparation de la cession. <a class="aud-cta" href="cgp-chefs-entreprise-bordeaux.html">Mon accompagnement dédié <span aria-hidden="true">→</span></a></span></div>
         </li>
         <li>
           <span class="check">✓</span>
-          <div><strong>Professions libérales</strong><span>Médecins, kinés, avocats, experts-comptables : fiscalité, prévoyance, immobilier. <a href="cgp-professions-liberales-bordeaux.html">Mon accompagnement dédié →</a></span></div>
+          <div><strong>Professions libérales</strong><span>Médecins, kinés, avocats, experts-comptables : fiscalité, prévoyance, immobilier. <a class="aud-cta" href="cgp-professions-liberales-bordeaux.html">Mon accompagnement dédié <span aria-hidden="true">→</span></a></span></div>
         </li>
         <li>
           <span class="check">✓</span>
-          <div><strong>Investisseurs avertis</strong><span>Diversification via les unités de compte de l'assurance-vie et du PER (SCPI, private equity), et en direct avec des partenaires habilités.</span></div>
+          <div><strong>Investisseurs avertis</strong><span>Diversification via les unités de compte de l'assurance-vie et du PER (SCPI, private equity), et en direct avec des partenaires habilités. <a class="aud-cta" href="placements-epargne-bordeaux.html">Mes solutions de placement <span aria-hidden="true">→</span></a></span></div>
         </li>
       </ul>
       <ul class="audience-m">
