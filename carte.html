@@ -167,8 +167,8 @@ h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.75re
           <label class="f">Prénom<input type="text" name="prenom" autocomplete="given-name" required></label>
           <label class="f">Nom<input type="text" name="nom" autocomplete="family-name" required></label>
         </div>
-        <label class="f">Téléphone <span style="font-weight:400;color:var(--ink-soft)">(facultatif)</span><input type="tel" name="telephone" autocomplete="tel" inputmode="tel"></label>
-        <label class="f">E-mail<input type="email" name="email" autocomplete="email" required></label>
+        <label class="f">Téléphone<input type="tel" name="telephone" autocomplete="tel" inputmode="tel" pattern="[0-9 +().\-]{10,}" title="Votre numéro de téléphone" required></label>
+        <label class="f">E-mail <span style="font-weight:400;color:var(--ink-soft)">(facultatif)</span><input type="email" name="email" autocomplete="email"></label>
         <label class="ok"><input type="checkbox" name="accord_recontact" value="oui" required><span>J'accepte qu'Aurélien Dewitte conserve ces coordonnées pour me recontacter par téléphone ou e-mail. <a href="/confidentialite.html">Confidentialité</a></span></label>
         <button type="submit">Envoyer mes coordonnées</button>
         <p class="err" id="swap-err" role="alert" hidden>L'envoi n'a pas abouti. Réessayez, ou appelez le 06 20 88 09 09.</p>
